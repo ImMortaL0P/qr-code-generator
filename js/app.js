@@ -1441,6 +1441,47 @@
       });
     }
 
+    // Dark Mode Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    function applyTheme(theme, save) {
+      if (save === undefined) save = true;
+      document.documentElement.setAttribute('data-theme', theme);
+      if (save) {
+        try { localStorage.setItem('kraft_theme', theme); } catch (e) {}
+      }
+      const isDark = theme === 'dark';
+      document.querySelectorAll('.wordmark__logo, .partof img').forEach((img) => {
+        img.src = isDark ? 'assets/kraft/kraft-studios-light.png' : 'assets/kraft/kraft-studios.png';
+      });
+      if (themeToggle) {
+        const title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+        themeToggle.setAttribute('aria-label', title);
+        themeToggle.setAttribute('title', title);
+      }
+    }
+
+    if (themeToggle) {
+      const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+      applyTheme(currentTheme, false);
+
+      themeToggle.addEventListener('click', () => {
+        const active = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const next = active === 'dark' ? 'light' : 'dark';
+        applyTheme(next, true);
+        showToast(next === 'dark' ? 'Dark mode enabled' : 'Light mode enabled');
+      });
+
+      if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+          try {
+            if (!localStorage.getItem('kraft_theme')) {
+              applyTheme(e.matches ? 'dark' : 'light', false);
+            }
+          } catch (err) {}
+        });
+      }
+    }
+
     // Clickable Hero Plate
     if (dom.heroPlate) {
       dom.heroPlate.style.cursor = 'pointer';
