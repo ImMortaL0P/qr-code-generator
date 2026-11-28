@@ -46,7 +46,9 @@
 
   API.scrollTo = function (target) {
     if (lenis) {
-      lenis.scrollTo(target, { duration: 1.5, easing: (t) => 1 - Math.pow(1 - t, 4) });
+      const nav = document.querySelector('.nav');
+      const offset = typeof target === 'number' ? 0 : -((nav && nav.offsetHeight) || 0);
+      lenis.scrollTo(target, { offset, duration: 1.5, easing: (t) => 1 - Math.pow(1 - t, 4) });
       return;
     }
     if (typeof target === 'number') window.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });

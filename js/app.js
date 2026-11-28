@@ -1450,6 +1450,8 @@
         try { localStorage.setItem('kraft_theme', theme); } catch (e) {}
       }
       const isDark = theme === 'dark';
+      const tc = document.getElementById('themeColor');
+      if (tc) tc.setAttribute('content', isDark ? '#121110' : '#f4f1ea');
       document.querySelectorAll('.wordmark__logo, .partof img').forEach((img) => {
         img.src = isDark ? 'assets/kraft/kraft-studios-light.png' : 'assets/kraft/kraft-studios.png';
       });
@@ -1472,13 +1474,16 @@
       });
 
       if (window.matchMedia) {
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+        const onScheme = (e) => {
           try {
             if (!localStorage.getItem('kraft_theme')) {
               applyTheme(e.matches ? 'dark' : 'light', false);
             }
           } catch (err) {}
-        });
+        };
+        if (mq.addEventListener) mq.addEventListener('change', onScheme);
+        else if (mq.addListener) mq.addListener(onScheme); // Safari < 14
       }
     }
 

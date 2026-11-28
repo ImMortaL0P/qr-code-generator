@@ -272,7 +272,23 @@ The Brush images in `assets/brush/` were copied from brush-art.in, so they don't
   - No console errors.
 - **test.js:** 45 checks OK. MSI and Pharmacode can't be checked because ZXing can't decode them.
 
-## 11. Handover Sign-off
+## 11. Mobile, Touch & Cross-Browser Audit — 2026-11-28
+
+Audited with Playwright on three engines (WebKit = Safari/iOS, Chromium = Chrome/Android, Gecko = Firefox) across iPhone SE, iPhone 14 Pro Max, iPad Mini, Galaxy S8, Pixel 7, iPad Pro 11 landscape, a 1024px touch tablet and 360/390px Firefox touch viewports, each in light and dark theme. Checks: horizontal overflow, reveal animations, tap-target size, iOS focus-zoom (inputs ≥ 16px), cursor effects disabled on touch, text contrast, theme toggle by tap, burger menu, preset taps + live preview scan, PNG export scan, brief form by touch, console errors.
+
+Fixes from the audit:
+- **Nav overflow 981–1279px** (iPad Pro portrait, small laptops): the link row needs ~1100px since the Kraft Studios link was added, so the burger now takes over below 1280px.
+- **Anchor links landed under the sticky nav**: Lenis scrolls now offset by the nav height; `scroll-padding-top` covers native scrolling.
+- **Dark mode brief ticket**: the paper slip inherited light-on-dark ink tokens (labels at ~1:1 contrast); it now keeps light-paper tokens in both themes.
+- **Contrast**: `--ink-faint` raised (light 0.42 → 0.58, dark 0.45 → 0.56); white labels on the red Custom section raised to 0.94.
+- **Tap targets**: wordmark link and "Back to top" now have a 44px hit area.
+- **iOS focus-zoom** guarded on every touch device (`pointer: coarse`), not just ≤ 980px.
+- **Safari**: `-webkit-backdrop-filter` added; `100svh` for the sticky CUSTOM wall; `text-size-adjust`; toast clears the home indicator; `prefers-color-scheme` listener falls back to `addListener` on Safari < 14.
+- **Browser chrome**: `<meta name="theme-color">` follows the theme toggle; `color-scheme: dark` lets native controls match in dark mode.
+
+Known and accepted: the dark-mode "NEED A CUSTOM QR?" headline is black on red (~2.6:1) as a deliberate display treatment at 3rem+.
+
+## 12. Handover Sign-off
 - **HTML/CSS/JS Validation**: Clean, no console errors, zero external runtime network dependencies (all libraries are vendored locally in `js/`).
 - **Brand Compliance**: 100% faithful to Kraft Studios' visual design language, type stack, and editorial craftsmanship.
 - **Feature Parity**: Covers all core generator workflows seen in ME-QR without watermarks or subscription barriers.
