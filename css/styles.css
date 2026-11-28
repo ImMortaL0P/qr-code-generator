@@ -690,7 +690,7 @@ html:not(.js-motion) .statement__text em { color: var(--reg); }
   background: rgba(255, 255, 255, 0.55); border: 1px solid var(--line);
   backdrop-filter: blur(10px);
 }
-.nav__links a { padding: 8px 14px; border-radius: 999px; font-size: 11.5px; transition: background 0.3s var(--ease), color 0.3s; }
+.nav__links a { padding: 8px 14px; border-radius: 999px; font-size: 11.5px; transition: background 0.3s var(--ease), color 0.3s; white-space: nowrap; }
 .nav__links a::after { display: none; }
 .nav__links a:hover { background: var(--surface); }
 .nav__links a.is-active { background: var(--ink); color: var(--paper); }
