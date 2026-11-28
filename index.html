@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Codes — Kraft Studios</title>
+<meta name="description" content="A Kraft Studios instrument for QR codes and barcodes. Design them, preview them live, and export SVG, PNG, JPG or PDF." />
+<meta name="author" content="Kraft Studios" />
+<meta property="og:title" content="Codes — Kraft Studios" />
+<meta property="og:description" content="QR codes and barcodes, engineered. Export SVG, PNG, JPG or PDF." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Anton&family=Caveat:wght@500;700&display=swap" />
+<link rel="stylesheet" href="css/styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f4f1ea'/%3E%3Crect x='6' y='6' width='8' height='8' fill='%23111111'/%3E%3Crect x='18' y='6' width='8' height='8' fill='%23111111'/%3E%3Crect x='6' y='18' width='8' height='8' fill='%23111111'/%3E%3Crect x='20' y='20' width='4' height='4' fill='%23e23b2f'/%3E%3C/svg%3E" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-glow" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="site-shell nav__inner">
+    <a class="wordmark" href="#top" data-cursor="home">
+      <img class="wordmark__logo" src="assets/kraft/kraft-studios.png" alt="Kraft Studios" width="1200" height="102" />
+      <span class="wordmark__app">Codes</span>
+    </a>
+    <nav class="nav__links" aria-label="Page">
+      <a href="#studio">Studio</a>
+      <a href="#types">Types</a>
+      <a href="#how">Process</a>
+      <a href="#formats">Formats</a>
+      <a href="#custom">Custom</a>
+      <a href="#suite">Tools</a>
+    </nav>
+    <a class="nav__cta" href="#studio" data-magnetic="0.2">Open the studio</a>
+    <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="site-shell hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow reveal"><span class="eyebrow__n">01</span> Codes — Sys. v1.0</p>
+        <h1 class="display display--hero" data-split style="--d:.1s">
+          <span class="line">Make it</span>
+          <span class="line">scannable.</span>
+          <span class="line line--dim">Make it <em>yours.</em></span>
+        </h1>
+        <p class="lede reveal" style="--d:.16s">QR codes and barcodes, composed as one instrument. Live preview, precise control, and a clean export in four formats — no account, no watermark, no waiting.</p>
+        <div class="hero__actions reveal" style="--d:.24s">
+          <a class="btn btn--solid" href="#studio" data-magnetic="0.25">Start generating <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#types" data-magnetic="0.2">See what it encodes</a>
+        </div>
+        <dl class="hero__stats reveal" style="--d:.32s">
+          <div><dt data-count="13">13</dt><dd>Content types</dd></div>
+          <div><dt data-count="8">8</dt><dd>Barcode symbologies</dd></div>
+          <div><dt data-count="4">4</dt><dd>Export formats</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero__stage reveal" style="--d:.2s" aria-hidden="true">
+        <div class="stage__tilt">
+          <div class="stage__plate" id="heroPlate"></div>
+        </div>
+        <div class="stage__caption">
+          <span class="mono" id="heroCaption">QR · LEVEL H · URL</span>
+          <span class="stage__live"><i></i> Live</span>
+        </div>
+      </div>
+    </div>
+    <a class="scroll-hint" href="#studio"><span>Scroll</span><i></i></a>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>QR Code</span><span class="dot">✱</span><span class="o">EAN-13</span><span class="dot">✱</span><span>Code 128</span><span class="dot">✱</span><span class="o">UPC-A</span><span class="dot">✱</span><span>Wi-Fi</span><span class="dot">✱</span><span class="o">vCard</span><span class="dot">✱</span><span>SVG</span><span class="dot">✱</span><span class="o">PNG</span><span class="dot">✱</span><span>JPG</span><span class="dot">✱</span><span class="o">PDF</span><span class="dot">✱</span>
+      <span>QR Code</span><span class="dot">✱</span><span class="o">EAN-13</span><span class="dot">✱</span><span>Code 128</span><span class="dot">✱</span><span class="o">UPC-A</span><span class="dot">✱</span><span>Wi-Fi</span><span class="dot">✱</span><span class="o">vCard</span><span class="dot">✱</span><span>SVG</span><span class="dot">✱</span><span class="o">PNG</span><span class="dot">✱</span><span>JPG</span><span class="dot">✱</span><span class="o">PDF</span><span class="dot">✱</span>
+    </div>
+  </div>
+
+  <!-- STUDIO -->
+  <section class="studio" id="studio">
+    <div class="site-shell">
+      <header class="section-head reveal" data-num="02">
+        <p class="eyebrow"><span class="eyebrow__n">02</span> The studio</p>
+        <h2 class="display display--sm" data-split>Compose the code.<br><span class="line--dim">Export the file.</span></h2>
+      </header>
+
+      <div class="studio__layout">
+        <!-- CONTROLS -->
+        <div class="panel controls reveal">
+          <div class="mode-switch" role="tablist" aria-label="Code type">
+            <button class="mode-switch__btn is-active" role="tab" aria-selected="true" data-mode="qr" id="tabQr">QR code</button>
+            <button class="mode-switch__btn" role="tab" aria-selected="false" data-mode="barcode" id="tabBc">Barcode</button>
+            <span class="mode-switch__pill" aria-hidden="true"></span>
+          </div>
+
+          <!-- QR pane -->
+          <div class="pane" id="paneQr">
+            <div class="type-grid" role="radiogroup" aria-label="QR content type">
+              <label class="type"><input type="radio" name="qrtype" value="url" checked /><span>URL</span></label>
+              <label class="type"><input type="radio" name="qrtype" value="text" /><span>Text</span></label>
+              <label class="type"><input type="radio" name="qrtype" value="email" /><span>Email</span></label>
+              <label class="type"><input type="radio" name="qrtype" value="phone" /><span>Phone</span></label>
+              <label class="type"><input type="radio" name="qrtype" value="sms" /><span>SMS</span></label>
+              <label class="type"><input type="radio" name="qrtype" value="wifi" /><span>Wi-Fi</span></label>
+              <label class="type"><input type="radio" name="qrtype" value="vcard" /><span>vCard</span></label>
+              <label class="type"><input type="radio" name="qrtype" value="location" /><span>Location</span></label>
+              <label class="type"><input type="radio" name="qrtype" value="whatsapp" /><span>WhatsApp</span></label>
+              <label class="type"><input type="radio" name="qrtype" value="event" /><span>Event</span></label>
+              <label class="type"><input type="radio" name="qrtype" value="crypto" /><span>Crypto</span></label>
+              <label class="type"><input type="radio" name="qrtype" value="app" /><span>App link</span></label>
+              <label class="type"><input type="radio" name="qrtype" value="social" /><span>Social</span></label>
+            </div>
+
+            <div class="fields" id="qrFields"></div>
+
+            <div class="design">
+              <p class="design__label mono">Presets <span>tap to apply</span></p>
+              <div class="preset-row" id="qrPresets" role="list"></div>
+            </div>
+
+            <details class="tune" open>
+              <summary>Pattern <span class="mono">data · eyes</span></summary>
+              <p class="design__label mono">Data pattern</p>
+              <div class="chips" id="chipsBody" role="radiogroup" aria-label="Data pattern"></div>
+              <div class="field--row">
+                <div>
+                  <p class="design__label mono">Eye frame</p>
+                  <div class="chips chips--sm" id="chipsEyeFrame" role="radiogroup" aria-label="Eye frame"></div>
+                </div>
+                <div>
+                  <p class="design__label mono">Eye ball</p>
+                  <div class="chips chips--sm" id="chipsEyeBall" role="radiogroup" aria-label="Eye ball"></div>
+                </div>
+              </div>
+            </details>
+
+            <details class="tune" open>
+              <summary>Colour <span class="mono">fill · gradient · eyes</span></summary>
+              <div class="tune__grid">
+                <label class="field">Foreground
+                  <span class="swatch"><input type="color" id="qrFg" value="#111111" /><em id="qrFgHex">#111111</em></span>
+                </label>
+                <label class="field">Background
+                  <span class="swatch"><input type="color" id="qrBg" value="#f4f1ea" /><em id="qrBgHex">#f4f1ea</em></span>
+                </label>
+                <label class="field">Fill
+                  <select id="qrFill">
+                    <option value="solid" selected>Solid</option>
+                    <option value="linear">Linear gradient</option>
+                    <option value="radial">Radial gradient</option>
+                  </select>
+                </label>
+                <label class="field" data-show="grad">Second colour
+                  <span class="swatch"><input type="color" id="qrFg2" value="#e23b2f" /><em id="qrFg2Hex">#e23b2f</em></span>
+                </label>
+                <label class="field" data-show="linear">Angle
+                  <span class="slider"><input type="range" id="qrAngle" min="0" max="360" step="5" value="45" /><em id="qrAngleVal">45°</em></span>
+                </label>
+                <label class="field field--check">Custom eye colour
+                  <input type="checkbox" id="qrEyeOn" />
+                </label>
+                <label class="field" data-show="eye">Eye colour
+                  <span class="swatch"><input type="color" id="qrEyeColor" value="#e23b2f" /><em id="qrEyeColorHex">#e23b2f</em></span>
+                </label>
+              </div>
+            </details>
+
+            <details class="tune">
+              <summary>Logo <span class="mono">image · text</span></summary>
+              <div class="seg" role="radiogroup" aria-label="Logo">
+                <label><input type="radio" name="qrLogoKind" value="none" checked /><span>None</span></label>
+                <label><input type="radio" name="qrLogoKind" value="image" /><span>Image</span></label>
+                <label><input type="radio" name="qrLogoKind" value="text" /><span>Text</span></label>
+              </div>
+              <div class="tune__grid">
+                <label class="field" data-show="logo-image">Logo file
+                  <span class="file"><input type="file" id="qrLogoFile" accept="image/png,image/jpeg,image/svg+xml,image/webp" /><em id="qrLogoName">PNG, JPG, SVG</em></span>
+                </label>
+                <label class="field" data-show="logo-text">Logo text
+                  <input type="text" id="qrLogoText" maxlength="12" value="KRAFT" spellcheck="false" />
+                </label>
+                <label class="field" data-show="logo-any">Logo size
+                  <span class="slider"><input type="range" id="qrLogoSize" min="12" max="30" value="22" /><em id="qrLogoSizeVal">22%</em></span>
+                </label>
+              </div>
+              <small class="hint">A logo hides part of the code, so error correction is locked to H while one is on.</small>
+            </details>
+
+            <details class="tune">
+              <summary>Frame <span class="mono">call to action</span></summary>
+              <div class="chips chips--frame" id="chipsFrame" role="radiogroup" aria-label="Frame"></div>
+              <div class="tune__grid" data-show="frame">
+                <label class="field">Label
+                  <input type="text" id="qrFrameLabel" maxlength="22" value="Scan me" spellcheck="false" />
+                </label>
+                <label class="field">Frame colour
+                  <span class="swatch"><input type="color" id="qrFrameColor" value="#161616" /><em id="qrFrameColorHex">#161616</em></span>
+                </label>
+                <label class="field">Label colour
+                  <span class="swatch"><input type="color" id="qrFrameText" value="#f4f1ea" /><em id="qrFrameTextHex">#f4f1ea</em></span>
+                </label>
+              </div>
+            </details>
+
+            <details class="tune">
+              <summary>Image QR <span class="mono">halftone</span></summary>
+              <div class="tune__grid">
+                <label class="field">Background image
+                  <span class="file"><input type="file" id="qrHalfFile" accept="image/png,image/jpeg,image/webp" /><em id="qrHalfName">Choose a photo</em></span>
+                </label>
+                <div class="field">&nbsp;
+                  <button type="button" class="btn btn--ghost btn--sm" id="qrHalfClear" disabled>Remove image</button>
+                </div>
+              </div>
+              <small class="hint">The photo shows through a dot screen of the code. High-contrast pictures scan best; error correction is locked to H.</small>
+            </details>
+
+            <details class="tune" open>
+              <summary>Output <span class="mono">level · margin · size</span></summary>
+              <div class="tune__grid">
+                <label class="field">Error correction
+                  <select id="qrEcc">
+                    <option value="L">L — 7%</option>
+                    <option value="M" selected>M — 15%</option>
+                    <option value="Q">Q — 25%</option>
+                    <option value="H">H — 30%</option>
+                  </select>
+                </label>
+                <label class="field">Quiet margin
+                  <span class="slider"><input type="range" id="qrMargin" min="0" max="8" value="2" /><em id="qrMarginVal">2</em></span>
+                </label>
+                <label class="field">Size
+                  <select id="qrSize">
+                    <option value="512">512 px</option>
+                    <option value="1024" selected>1024 px</option>
+                    <option value="2048">2048 px</option>
+                  </select>
+                </label>
+              </div>
+            </details>
+          </div>
+
+          <!-- Barcode pane -->
+          <div class="pane" id="paneBc" hidden>
+            <label class="field">Symbology
+              <select id="bcFormat">
+                <option value="CODE128">Code 128 — general purpose</option>
+                <option value="CODE39">Code 39 — alphanumeric</option>
+                <option value="EAN13">EAN-13 — retail</option>
+                <option value="EAN8">EAN-8 — small retail</option>
+                <option value="UPC">UPC-A — North America</option>
+                <option value="ITF14">ITF-14 — shipping cartons</option>
+                <option value="MSI">MSI — inventory</option>
+                <option value="pharmacode">Pharmacode — packaging</option>
+              </select>
+            </label>
+            <label class="field">Value
+              <input type="text" id="bcValue" spellcheck="false" autocomplete="off" placeholder="e.g. KRAFT-2048" />
+              <small class="hint" id="bcHint"></small>
+            </label>
+            <div class="presets" id="bcPresets" aria-label="Example values"></div>
+
+            <details class="tune" open>
+              <summary>Tuning <span class="mono">bars · text · colour</span></summary>
+              <div class="tune__grid">
+                <label class="field">Line colour
+                  <span class="swatch"><input type="color" id="bcLine" value="#111111" /><em id="bcLineHex">#111111</em></span>
+                </label>
+                <label class="field">Background
+                  <span class="swatch"><input type="color" id="bcBg" value="#f4f1ea" /><em id="bcBgHex">#f4f1ea</em></span>
+                </label>
+                <label class="field">Bar height
+                  <span class="slider"><input type="range" id="bcHeight" min="40" max="200" value="110" /><em id="bcHeightVal">110</em></span>
+                </label>
+                <label class="field">Bar width
+                  <span class="slider"><input type="range" id="bcWidth" min="1" max="4" step="0.5" value="2" /><em id="bcWidthVal">2</em></span>
+                </label>
+                <label class="field field--check">Show text
+                  <input type="checkbox" id="bcText" checked />
+                </label>
+                <label class="field">Text size
+                  <span class="slider"><input type="range" id="bcFont" min="10" max="28" value="16" /><em id="bcFontVal">16</em></span>
+                </label>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- PREVIEW -->
+        <aside class="panel preview reveal" style="--d:.12s">
+          <div class="preview__bar">
+            <span class="mono" id="previewMeta">QR · URL · M</span>
+            <span class="preview__status" id="previewStatus"><i></i> Ready</span>
+          </div>
+          <div class="preview__stage" id="previewStage">
+            <span class="stage__corners" aria-hidden="true"></span>
+            <div class="preview__frame" id="previewFrame"></div>
+          </div>
+          <p class="preview__payload mono" id="previewPayload"></p>
+          <p class="preview__error" id="previewError" hidden></p>
+
+          <div class="exports">
+            <p class="exports__label mono">Export</p>
+            <div class="exports__row">
+              <button class="btn btn--file" data-fmt="svg">SVG <small>vector</small></button>
+              <button class="btn btn--file" data-fmt="png">PNG <small>lossless</small></button>
+              <button class="btn btn--file" data-fmt="jpg">JPG <small>flat</small></button>
+              <button class="btn btn--file" data-fmt="pdf">PDF <small>print</small></button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- TYPES -->
+  <section class="types" id="types">
+    <div class="site-shell">
+      <header class="section-head reveal" data-num="03">
+        <p class="eyebrow"><span class="eyebrow__n">03</span> What it encodes</p>
+        <h2 class="display display--sm" data-split>Thirteen ways in.<br><span class="line--dim">Eight ways across.</span></h2>
+      </header>
+      <div class="card-grid">
+        <article class="card reveal"><span class="mono">01</span><h3>Link</h3><p>Any URL, tidied with its protocol so the scan opens straight into the browser.</p></article>
+        <article class="card reveal"><span class="mono">02</span><h3>Plain text</h3><p>Notes, serials, short messages — anything that should arrive exactly as typed.</p></article>
+        <article class="card reveal"><span class="mono">03</span><h3>Email</h3><p>A pre-addressed message with subject and body, ready for one tap to send.</p></article>
+        <article class="card reveal"><span class="mono">04</span><h3>Phone</h3><p>A tap-to-call number, formatted for every dialler.</p></article>
+        <article class="card reveal"><span class="mono">05</span><h3>SMS</h3><p>Opens the messaging app with the number and the first line already written.</p></article>
+        <article class="card reveal"><span class="mono">06</span><h3>Wi-Fi</h3><p>Joins a network on scan — SSID, encryption and password, no typing.</p></article>
+        <article class="card reveal"><span class="mono">07</span><h3>vCard</h3><p>A contact card: name, company, phone, email, site and address.</p></article>
+        <article class="card reveal"><span class="mono">08</span><h3>Location</h3><p>Drops a pin. Latitude and longitude open directly in maps.</p></article>
+        <article class="card reveal"><span class="mono">09</span><h3>WhatsApp</h3><p>Starts a chat with a number, opening line included.</p></article>
+        <article class="card reveal"><span class="mono">10</span><h3>Calendar event</h3><p>An event with title, place and start time, saved in one scan.</p></article>
+        <article class="card reveal"><span class="mono">11</span><h3>Crypto</h3><p>A payment request for Bitcoin, Ethereum, Litecoin or Solana, amount optional.</p></article>
+        <article class="card reveal"><span class="mono">12</span><h3>App store</h3><p>Sends iPhone to the App Store and Android to Google Play from one code.</p></article>
+        <article class="card reveal"><span class="mono">13</span><h3>Social</h3><p>Instagram, X, LinkedIn, TikTok, YouTube, Telegram or Facebook — handle to profile.</p></article>
+        <article class="card card--accent reveal"><span class="mono">+</span><h3>Barcodes</h3><p>Code 128, Code 39, EAN-13, EAN-8, UPC-A, ITF-14, MSI and Pharmacode, each checked against its own rules before it draws.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="how">
+    <div class="site-shell">
+      <header class="section-head reveal" data-num="04">
+        <p class="eyebrow"><span class="eyebrow__n">04</span> Process</p>
+        <h2 class="display display--sm" data-split>Three moves.<br><span class="line--dim">Nothing between them.</span></h2>
+      </header>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step__n mono">Step 01 <span>/ Frame</span></span>
+          <h3>Choose the payload</h3>
+          <p>Pick QR or barcode, then the kind of content. The fields reshape themselves around what that code actually needs.</p>
+          <span class="chip">Output — a valid payload</span>
+        </li>
+        <li class="step reveal">
+          <span class="step__n mono">Step 02 <span>/ Blueprint</span></span>
+          <h3>Tune the mark</h3>
+          <p>Colour, error correction, margin and corner style for QR. Height, width and text for barcodes. The preview redraws as you move.</p>
+          <span class="chip">Output — a live preview</span>
+        </li>
+        <li class="step reveal">
+          <span class="step__n mono">Step 03 <span>/ Build</span></span>
+          <h3>Take the file</h3>
+          <p>SVG for print and scale, PNG for screens, JPG where a flat image is required, PDF when it goes on paper.</p>
+          <span class="chip">Output — the file</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- STATEMENT -->
+  <section class="statement" aria-label="Principles">
+    <div class="site-shell">
+      <p class="eyebrow reveal"><span class="eyebrow__n">✱</span> Principle</p>
+      <p class="statement__text" data-fill>Every mark is drawn as a <em>vector,</em> checked against the rules of its own symbology, and exported straight from your browser. Nothing <em>uploaded.</em> Nothing <em>watermarked.</em> Nothing to wait for.</p>
+    </div>
+  </section>
+
+  <!-- FORMATS -->
+  <section class="formats" id="formats">
+    <div class="site-shell formats__grid">
+      <header class="section-head reveal" data-num="05">
+        <p class="eyebrow"><span class="eyebrow__n">05</span> Formats</p>
+        <h2 class="display display--sm" data-split>The right file<br><span class="line--dim">for the job.</span></h2>
+        <p class="lede">Every export is rendered in the browser, at the size you set, with the colours you chose. Nothing is uploaded.</p>
+      </header>
+      <div class="format-list">
+        <div class="format reveal"><b>SVG</b><span>Vector. Infinitely sharp, tiny, and editable in any design tool. The right choice for print and signage.</span></div>
+        <div class="format reveal"><b>PNG</b><span>Lossless pixels with a flat background. Crisp on screens, slides and the web.</span></div>
+        <div class="format reveal"><b>JPG</b><span>A flat, compact image for places that refuse PNG — email signatures, older systems, forms.</span></div>
+        <div class="format reveal"><b>PDF</b><span>A print-ready page: the code centred on warm paper with its caption, sized for handing to a printer.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOM: bespoke codes, drawn by hand -->
+  <section class="custom" id="custom" aria-labelledby="customTitle">
+    <div class="custom__wall" aria-hidden="true">
+      <div class="custom__wall-inner">
+        <span style="--o:-0.02;--s:-0.10">C</span><span style="--o:0.16;--s:0.08">U</span><span style="--o:-0.06;--s:-0.05">S</span><span style="--o:0.2;--s:0.12">T</span><span style="--o:0.02;--s:-0.08">O</span><span style="--o:0.13;--s:0.06">M</span>
+      </div>
+    </div>
+    <div class="site-shell custom__inner">
+      <header class="custom__head reveal">
+        <p class="eyebrow"><span class="eyebrow__n">06</span> Bespoke</p>
+        <h2 class="custom__title" id="customTitle">Need a <em>custom</em> QR?</h2>
+        <p class="custom__lede">Some codes deserve more than a colour swap. Our designers draw the code into the artwork itself, so it becomes a cup sleeve, a gig poster or a hang tag, and we test every one on real phones before handover.</p>
+      </header>
+
+      <div class="sketches" id="sketches" aria-label="Example custom codes"></div>
+      <p class="sketches__foot mono">Concept sketches · every one of them scans</p>
+
+      <div class="contact">
+        <form class="brief reveal" id="briefForm" novalidate>
+          <div class="brief__top">
+            <p class="brief__kicker mono">Brief <span>№ <b id="briefNo">0000</b></span></p>
+            <ol class="brief__dots" aria-label="Steps">
+              <li class="is-on">Project</li><li>Look</li><li>You</li>
+            </ol>
+            <div class="brief__bar" aria-hidden="true"><i id="briefBar"></i></div>
+          </div>
+
+          <div class="brief__viewport">
+            <fieldset class="brief__step is-on" data-step="0">
+              <legend class="brief__q">Where will the code live?</legend>
+              <div class="pick">
+                <label class="pick__opt"><input type="checkbox" name="use" value="Packaging" /><span>Packaging</span></label>
+                <label class="pick__opt"><input type="checkbox" name="use" value="Menu & hospitality" /><span>Menu &amp; hospitality</span></label>
+                <label class="pick__opt"><input type="checkbox" name="use" value="Poster & event" /><span>Poster &amp; event</span></label>
+                <label class="pick__opt"><input type="checkbox" name="use" value="Retail & signage" /><span>Retail &amp; signage</span></label>
+                <label class="pick__opt"><input type="checkbox" name="use" value="Business cards" /><span>Business cards</span></label>
+                <label class="pick__opt"><input type="checkbox" name="use" value="Something else" /><span>Something else</span></label>
+              </div>
+              <p class="brief__q">How many designs?</p>
+              <div class="seg seg--brief" role="radiogroup" aria-label="How many designs">
+                <label><input type="radio" name="count" value="One" checked /><span>One</span></label>
+                <label><input type="radio" name="count" value="2–5" /><span>2–5</span></label>
+                <label><input type="radio" name="count" value="6 or more" /><span>6+</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="brief__step" data-step="1">
+              <legend class="brief__q">Which direction feels right?</legend>
+              <div class="pick pick--look">
+                <label class="pick__opt"><input type="checkbox" name="look" value="Illustrated scene" /><span><i class="pick__ico" data-ico="illus"></i>Illustrated scene</span></label>
+                <label class="pick__opt"><input type="checkbox" name="look" value="Logo-led" /><span><i class="pick__ico" data-ico="logo"></i>Logo-led</span></label>
+                <label class="pick__opt"><input type="checkbox" name="look" value="Photo & artistic" /><span><i class="pick__ico" data-ico="photo"></i>Photo &amp; artistic</span></label>
+                <label class="pick__opt"><input type="checkbox" name="look" value="Brand pattern" /><span><i class="pick__ico" data-ico="pattern"></i>Brand pattern</span></label>
+              </div>
+              <p class="brief__q">Budget</p>
+              <div class="seg seg--brief seg--wrap" role="radiogroup" aria-label="Budget">
+                <label><input type="radio" name="budget" value="Under $250" /><span>Under $250</span></label>
+                <label><input type="radio" name="budget" value="$250–750" /><span>$250–750</span></label>
+                <label><input type="radio" name="budget" value="$750+" /><span>$750+</span></label>
+                <label><input type="radio" name="budget" value="Not sure yet" checked /><span>Not sure</span></label>
+              </div>
+              <label class="field brief__date">Need it by <span class="brief__opt">optional</span>
+                <input type="date" name="due" />
+              </label>
+            </fieldset>
+
+            <fieldset class="brief__step" data-step="2">
+              <legend class="brief__q">Who should we reply to?</legend>
+              <div class="field--row">
+                <label class="field">Your name<input type="text" name="name" autocomplete="name" required /></label>
+                <label class="field">Email<input type="email" name="email" autocomplete="email" required /></label>
+              </div>
+              <label class="field">Brand or company <span class="brief__opt">optional</span><input type="text" name="brand" autocomplete="organization" /></label>
+              <label class="field">Tell us about it<textarea name="msg" rows="3" placeholder="What it links to, where it's printed, anything you love…"></textarea></label>
+            </fieldset>
+
+            <div class="brief__done" id="briefDone" hidden>
+              <svg class="brief__stamp" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" /><circle cx="60" cy="60" r="44" /><path d="M38 62l15 14 30-33" /></svg>
+              <p class="brief__q">Brief ready.</p>
+              <p class="brief__note">Your email app should have opened with everything filled in. Nothing is sent from this page. If it didn't open, copy the brief and send it to <a href="mailto:hello@kraftstudios.site">hello@kraftstudios.site</a>.</p>
+              <div class="brief__done-actions">
+                <a class="btn btn--solid btn--sm" id="briefMail" href="mailto:hello@kraftstudios.site">Open email again</a>
+                <button type="button" class="btn btn--ghost btn--sm" id="briefCopy">Copy brief</button>
+                <button type="button" class="btn btn--ghost btn--sm" id="briefAgain">Start another</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="brief__nav">
+            <button type="button" class="btn btn--ghost btn--sm" id="briefBack" disabled>← Back</button>
+            <p class="brief__err" id="briefErr" role="alert"></p>
+            <button type="submit" class="btn btn--solid btn--sm" id="briefNext">Next →</button>
+          </div>
+        </form>
+
+        <aside class="ticket reveal" aria-label="Your brief so far" style="--d:0.12s">
+          <p class="ticket__head mono"><img class="ticket__logo" src="assets/kraft/kraft-studios.png" alt="Kraft Studios" width="1200" height="102" /> <span>Bespoke desk</span></p>
+          <dl class="ticket__rows" id="ticketRows"></dl>
+          <div class="ticket__qr">
+            <div id="ticketQr" aria-hidden="true"></div>
+            <p><b>Scan to email the team</b>This code updates as you fill the brief, so you can finish on your phone.</p>
+          </div>
+          <p class="ticket__direct">Prefer to talk? <a href="mailto:hello@kraftstudios.site">hello@kraftstudios.site</a></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUITE: the studio's other tools -->
+  <section class="suite" id="suite">
+    <div class="site-shell">
+      <header class="section-head reveal" data-num="07">
+        <p class="eyebrow"><span class="eyebrow__n">07</span> The suite</p>
+        <h2 class="display display--sm" data-split>One studio.<br><span class="line--dim">More tools.</span></h2>
+        <p class="lede">Codes is one bench in the Kraft Studios workshop. Two more tools run right in your browser, and Brush Art puts the designs on your walls.</p>
+        <p class="partof"><span class="mono">A part of</span><img src="assets/kraft/kraft-studios.png" alt="Kraft Studios" width="1200" height="102" loading="lazy" /></p>
+      </header>
+
+      <div class="tools">
+        <!-- TODO: set the Sharpener and Scraper URLs in data-href (Brush Art is live) -->
+        <article class="tool reveal">
+          <div class="tool__demo tool__demo--sharp" id="sharpDemo" style="--x:50%">
+            <div class="sharp__img sharp__img--soft" aria-hidden="true"></div>
+            <div class="sharp__img sharp__img--crisp" aria-hidden="true"></div>
+            <span class="sharp__tag sharp__tag--l mono">Before</span><span class="sharp__tag sharp__tag--r mono">After</span>
+            <input class="sharp__range" type="range" min="4" max="96" value="50" aria-label="Compare before and after" />
+            <span class="sharp__handle" aria-hidden="true"></span>
+          </div>
+          <div class="tool__body">
+            <p class="tool__n mono">01 · Image</p>
+            <h3>Sharpener &amp; Enhancer</h3>
+            <p>Rescue soft photos, upscale small ones and clean up noise. Drag the handle to compare.</p>
+            <a class="tool__link" href="#" data-href="" data-tool="Image Sharpener &amp; Enhancer">Open the tool <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="tool reveal" style="--d:0.08s">
+          <div class="tool__demo tool__demo--scrape" aria-hidden="true">
+            <div class="scrape__src">
+              <i style="--w:62%"></i><i style="--w:88%"></i><i style="--w:44%"></i><i style="--w:76%"></i><i style="--w:58%"></i><i style="--w:82%"></i><i style="--w:40%"></i>
+              <span class="scrape__beam"></span>
+            </div>
+            <div class="scrape__out mono">
+              <span class="scrape__row"><b>title</b> Linen shirt</span>
+              <span class="scrape__row"><b>price</b> 48.00</span>
+              <span class="scrape__row"><b>stock</b> true</span>
+              <span class="scrape__row"><b>url</b> /p/1042</span>
+              <span class="scrape__row"><b>rows</b> 1,204 ✓</span>
+            </div>
+          </div>
+          <div class="tool__body">
+            <p class="tool__n mono">02 · Data</p>
+            <h3>Scraper tools</h3>
+            <p>Point at a page, pick what you need and take it away as clean CSV or JSON.</p>
+            <a class="tool__link" href="#" data-href="" data-tool="Scraper tools">Open the tool <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="tool tool--brush reveal" style="--d:0.16s">
+          <a class="tool__demo tool__demo--brush" id="brushWall" href="https://brush-art.in" target="_blank" rel="noopener" aria-label="Brush Art, walls that inspire. Visit the store">
+            <span class="bw__head">
+              <img class="bw__logo" src="assets/brush/brush-logo.webp" alt="" width="600" height="155" />
+              <span class="bw__tag mono">Walls that inspire</span>
+            </span>
+            <span class="bw__wall" aria-hidden="true">
+              <span class="bw__p" style="--r:-5deg;--i:0;--y:6px"><img src="assets/brush/dark-knight.webp" alt="" width="480" height="679" loading="lazy" decoding="async" /></span>
+              <span class="bw__p" style="--r:3deg;--i:1;--y:-4px"><img src="assets/brush/lucy.webp" alt="" width="480" height="679" loading="lazy" decoding="async" /></span>
+              <span class="bw__p" style="--r:-2deg;--i:2;--y:2px"><img src="assets/brush/spiderverse.webp" alt="" width="480" height="679" loading="lazy" decoding="async" /></span>
+              <span class="bw__p" style="--r:4.5deg;--i:3;--y:-2px"><img src="assets/brush/sit-like-a-lady.webp" alt="" width="480" height="686" loading="lazy" decoding="async" /></span>
+            </span>
+            <span class="bw__ticker mono" aria-hidden="true"><span class="bw__track">
+              <span>Posters</span><span>Metal posters</span><span>Stickers</span><span>Tapestries</span><span>Wallpapers</span><span>Wall packs</span><span>Apparel</span>
+              <span>Posters</span><span>Metal posters</span><span>Stickers</span><span>Tapestries</span><span>Wallpapers</span><span>Wall packs</span><span>Apparel</span>
+            </span></span>
+          </a>
+          <div class="tool__body">
+            <p class="tool__n mono">03 · Print store</p>
+            <h3>Brush Art</h3>
+            <p>Our design retail &amp; print media store. Art posters on 300&nbsp;GSM matte, metal prints, stickers, tapestries and ready-made wall packs.</p>
+            <a class="tool__link" href="#" data-href="https://brush-art.in" data-tool="Brush Art">Shop Brush Art <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="site-shell">
+    <p class="footer__mega" data-split aria-hidden="true">Make it <em>yours.</em></p>
+  </div>
+  <div class="site-shell footer__inner">
+    <a class="wordmark" href="#top">
+      <img class="wordmark__logo" src="assets/kraft/kraft-studios.png" alt="Kraft Studios" width="1200" height="102" />
+      <span class="wordmark__app">Codes</span>
+    </a>
+    <p class="mono footer__meta">© 2026 Kraft Studios <span>/</span> Codes — Sys. v1.0</p>
+    <button class="to-top" id="toTop" type="button">Back to top ↑</button>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/qrcode-generator.js"></script>
+<script src="js/qr-style.js"></script>
+<script src="js/lenis.min.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/jsbarcode.min.js"></script>
+<script src="js/jspdf.umd.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/custom.js"></script>
+</body>
+</html>
