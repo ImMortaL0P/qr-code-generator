@@ -33,22 +33,36 @@
   if (!reduce && typeof window.Lenis === 'function') {
     try {
       lenis = new window.Lenis({
-        lerp: 0.1,
-        wheelMultiplier: 1.12,
-        touchMultiplier: 1.5,
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: 'vertical',
+        gestureOrientation: 'vertical',
         smoothWheel: true,
-        prevent: (node) => !!(node.closest && node.closest('textarea, select, [data-lenis-prevent]'))
+        wheelMultiplier: 1.05,
+        touchMultiplier: 1.6,
+        infinite: false,
+        prevent: (node) => !!(node.closest && node.closest('textarea, select, input[type="range"], .preview__stage, [data-lenis-prevent]'))
       });
+      window.lenis = lenis;
+      API.lenis = lenis;
     } catch (e) {
+      console.warn('Lenis initialization failed:', e);
       lenis = null;
     }
   }
 
-  API.scrollTo = function (target) {
+  API.scrollTo = function (target, options = {}) {
     if (lenis) {
       const nav = document.querySelector('.nav');
-      const offset = typeof target === 'number' ? 0 : -((nav && nav.offsetHeight) || 0);
-      lenis.scrollTo(target, { offset, duration: 1.5, easing: (t) => 1 - Math.pow(1 - t, 4) });
+      const navOffset = (nav && nav.offsetHeight) || 0;
+      const offset = typeof target === 'number' ? 0 : (options.offset !== undefined ? options.offset : -navOffset);
+      lenis.scrollTo(target, {
+        offset,
+        duration: options.duration || 1.25,
+        easing: options.easing || ((t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))),
+        immediate: options.immediate || false,
+        ...options
+      });
       return;
     }
     if (typeof target === 'number') window.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
@@ -59,8 +73,9 @@
     if (e.defaultPrevented) return; // a component already handled this link
     const a = e.target.closest && e.target.closest('a[href^="#"]');
     if (!a) return;
-    const id = a.getAttribute('href');
-    const el = id === '#' || id === '#top' ? 0 : document.querySelector(id);
+    const href = a.getAttribute('href');
+    if (!href || href === '#') return;
+    const el = href === '#top' ? 0 : document.querySelector(href);
     if (el === null) return;
     e.preventDefault();
     API.scrollTo(el);
@@ -392,6 +407,15 @@
     requestAnimationFrame(frame);
   }
 
+  let rafLoopRunning = false;
+  function startRaf() {
+    if (!rafLoopRunning) {
+      rafLoopRunning = true;
+      requestAnimationFrame(frame);
+    }
+  }
+  if (!reduce) startRaf();
+
   // ---------------------------------------------------------------------------
   // Hero plate: a live QR that re-encodes itself
   // ---------------------------------------------------------------------------
@@ -671,7 +695,7 @@
     initScrollFx();
     initHero();
     watchPreview();
-    requestAnimationFrame(frame);
+    startRaf();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

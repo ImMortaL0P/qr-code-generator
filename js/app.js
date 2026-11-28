@@ -1469,7 +1469,9 @@
       themeToggle.addEventListener('click', () => {
         const active = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
         const next = active === 'dark' ? 'light' : 'dark';
-        applyTheme(next, true);
+        const run = () => applyTheme(next, true);
+        if (window.KraftImmersive && window.KraftImmersive.themeWipe) window.KraftImmersive.themeWipe(themeToggle, run);
+        else run();
         showToast(next === 'dark' ? 'Dark mode enabled' : 'Light mode enabled');
       });
 

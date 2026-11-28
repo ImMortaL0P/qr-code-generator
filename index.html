@@ -370,7 +370,7 @@
       <p class="sketches__foot mono">Concept sketches · every one of them scans</p>
 
       <div class="contact">
-        <form class="brief reveal" id="briefForm" novalidate>
+        <form class="brief reveal" id="briefForm" novalidate data-endpoint="https://formsubmit.co/ajax/hello@kraftstudios.site">
           <div class="brief__top">
             <p class="brief__kicker mono">Brief <span>№ <b id="briefNo">0000</b></span></p>
             <ol class="brief__dots" aria-label="Steps">
@@ -426,16 +426,15 @@
               </div>
               <label class="field">Brand or company <span class="brief__opt">optional</span><input type="text" name="brand" autocomplete="organization" /></label>
               <label class="field">Tell us about it<textarea name="msg" rows="3" placeholder="What it links to, where it's printed, anything you love…"></textarea></label>
+              <label class="brief__hp" aria-hidden="true">Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label>
             </fieldset>
 
             <div class="brief__done" id="briefDone" hidden>
               <svg class="brief__stamp" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" /><circle cx="60" cy="60" r="44" /><path d="M38 62l15 14 30-33" /></svg>
-              <p class="brief__q">Brief ready.</p>
-              <p class="brief__note">Your email app should have opened with everything filled in. Nothing is sent from this page. If it didn't open, copy the brief and send it to <a href="mailto:hello@kraftstudios.site">hello@kraftstudios.site</a>.</p>
+              <p class="brief__q">Brief sent.</p>
+              <p class="brief__note" id="briefSentNote">Brief <b>#<span id="briefSentNo">0000</span></b> is with the Kraft Studios team. We'll reply to <b id="briefSentTo">you</b> by email.</p>
               <div class="brief__done-actions">
-                <a class="btn btn--solid btn--sm" id="briefMail" href="mailto:hello@kraftstudios.site">Open email again</a>
-                <button type="button" class="btn btn--ghost btn--sm" id="briefCopy">Copy brief</button>
-                <button type="button" class="btn btn--ghost btn--sm" id="briefAgain">Start another</button>
+                <button type="button" class="btn btn--ghost btn--sm" id="briefAgain">Start another brief</button>
               </div>
             </div>
           </div>
@@ -443,7 +442,7 @@
           <div class="brief__nav">
             <button type="button" class="btn btn--ghost btn--sm" id="briefBack" disabled>← Back</button>
             <p class="brief__err" id="briefErr" role="alert"></p>
-            <button type="submit" class="btn btn--solid btn--sm" id="briefNext">Next →</button>
+            <button type="submit" class="btn btn--solid btn--sm" id="briefNext" aria-live="polite">Next →</button>
           </div>
         </form>
 
@@ -452,7 +451,7 @@
           <dl class="ticket__rows" id="ticketRows"></dl>
           <div class="ticket__qr">
             <div id="ticketQr" aria-hidden="true"></div>
-            <p><b>Scan to email the team</b>This code updates as you fill the brief, so you can finish on your phone.</p>
+            <p><b>Scan to finish on your phone</b>This code carries your answers so far. Open it on your phone and pick up where you left off.</p>
           </div>
           <p class="ticket__direct">Prefer to talk? <a href="mailto:hello@kraftstudios.site">hello@kraftstudios.site</a></p>
         </aside>
@@ -562,10 +561,13 @@
             <span class="sharp__handle" aria-hidden="true"></span>
           </div>
           <div class="tool__body">
-            <p class="tool__n mono">01 · Image</p>
+            <div class="tool__meta">
+              <p class="tool__n mono">01 · Image</p>
+              <span class="tool__badge mono"><span class="tool__badge-dot"></span>Web Tool</span>
+            </div>
             <h3>Sharpener &amp; Enhancer</h3>
-            <p>Rescue soft photos, upscale small ones and clean up noise. Drag the handle to compare.</p>
-            <a class="tool__link" href="#" data-href="" data-tool="Image Sharpener &amp; Enhancer">Open the tool <span aria-hidden="true">↗</span></a>
+            <p class="tool__desc">Rescue soft photos, upscale small ones and clean up noise. Drag the handle to compare.</p>
+            <a class="tool__link" href="#" data-href="" data-tool="Image Sharpener &amp; Enhancer"><span>Open Tool</span> <span class="tool__arrow" aria-hidden="true">↗</span></a>
           </div>
         </article>
 
@@ -584,10 +586,13 @@
             </div>
           </div>
           <div class="tool__body">
-            <p class="tool__n mono">02 · Data</p>
+            <div class="tool__meta">
+              <p class="tool__n mono">02 · Data</p>
+              <span class="tool__badge mono"><span class="tool__badge-dot"></span>Web Tool</span>
+            </div>
             <h3>Scraper tools</h3>
-            <p>Point at a page, pick what you need and take it away as clean CSV or JSON.</p>
-            <a class="tool__link" href="#" data-href="" data-tool="Scraper tools">Open the tool <span aria-hidden="true">↗</span></a>
+            <p class="tool__desc">Point at a page, pick what you need and take it away as clean CSV or JSON.</p>
+            <a class="tool__link" href="#" data-href="" data-tool="Scraper tools"><span>Open Tool</span> <span class="tool__arrow" aria-hidden="true">↗</span></a>
           </div>
         </article>
 
@@ -609,10 +614,13 @@
             </span></span>
           </a>
           <div class="tool__body">
-            <p class="tool__n mono">03 · Print store</p>
+            <div class="tool__meta">
+              <p class="tool__n mono">03 · Print store</p>
+              <span class="tool__badge tool__badge--live mono"><span class="tool__badge-dot"></span>Live Store</span>
+            </div>
             <h3>Brush Art</h3>
-            <p>Our design retail &amp; print media store. Art posters on 300&nbsp;GSM matte, metal prints, stickers, tapestries and ready-made wall packs.</p>
-            <a class="tool__link" href="#" data-href="https://brush-art.in" data-tool="Brush Art">Shop Brush Art <span aria-hidden="true">↗</span></a>
+            <p class="tool__desc">Our design retail &amp; print media store. Art posters on 300&nbsp;GSM matte, metal prints, stickers, tapestries and ready-made wall packs.</p>
+            <a class="tool__link" href="#" data-href="https://brush-art.in" data-tool="Brush Art"><span>Shop Brush Art</span> <span class="tool__arrow" aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>
@@ -640,6 +648,7 @@
 <script src="js/qr-style.js"></script>
 <script src="js/lenis.min.js"></script>
 <script src="js/motion.js"></script>
+<script src="js/immersive.js"></script>
 <script src="js/jsbarcode.min.js"></script>
 <script src="js/jspdf.umd.min.js"></script>
 <script src="js/app.js"></script>

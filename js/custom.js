@@ -226,9 +226,12 @@
     const done = $('#briefDone');
     const rows = $('#ticketRows');
     const qrHost = $('#ticketQr');
-    const no = String(Math.floor(1000 + Math.random() * 9000));
-    $('#briefNo').textContent = no;
+    const endpoint = form.dataset.endpoint || `https://formsubmit.co/ajax/${STUDIO_EMAIL}`;
+    let no = '';
+    const newNo = () => { no = String(Math.floor(1000 + Math.random() * 9000)); $('#briefNo').textContent = no; };
+    newNo();
     let step = 0;
+    let sending = false;
 
     const vals = () => {
       const fd = new FormData(form);
@@ -247,23 +250,55 @@
     };
 
     const subjectOf = (v) => `Custom QR brief #${no}` + (v.brand || v.name ? ` — ${v.brand || v.name}` : '');
-    const bodyOf = (v, short) => {
-      const lines = [
-        'Hello Kraft Studios,',
-        '',
-        `I'd like a custom QR code. Brief #${no}:`,
-        `• For: ${v.use.join(', ') || 'not sure yet'}`,
-        `• Designs: ${v.count}`,
-        `• Direction: ${v.look.join(', ') || 'open to ideas'}`,
-        `• Budget: ${v.budget}`
-      ];
-      if (v.due) lines.push(`• Needed by: ${v.due}`);
-      if (!short && v.msg) lines.push('', v.msg);
-      lines.push('', [v.name, v.brand].filter(Boolean).join(', ') || '');
-      if (!short && v.email) lines.push(v.email);
-      return lines.join('\n').trim();
+    // Field names become the rows of the email the studio receives.
+    const payloadOf = (v) => ({
+      _subject: subjectOf(v),
+      _template: 'table',
+      _captcha: 'false',
+      _replyto: v.email,
+      _honey: (form.elements._honey && form.elements._honey.value) || '',
+      Brief: `#${no}`,
+      Name: v.name,
+      Email: v.email,
+      Brand: v.brand || '—',
+      'Code lives on': v.use.join(', ') || 'Not sure yet',
+      Designs: v.count,
+      Direction: v.look.join(', ') || 'Open to ideas',
+      Budget: v.budget,
+      'Needed by': v.due || '—',
+      Message: v.msg || '—',
+      'Sent from': location.href.split('#')[0]
+    });
+
+    // The ticket QR opens this page on a phone with the answers so far filled in.
+    const FIELDS = ['use', 'count', 'look', 'budget', 'due', 'name', 'email', 'brand'];
+    const MULTI = ['use', 'look'];
+    const handoffOf = () => {
+      const fd = new FormData(form);
+      const state = {};
+      FIELDS.forEach((k) => {
+        const all = fd.getAll(k).map(String).filter(Boolean);
+        if (all.length) state[k] = MULTI.includes(k) ? all : all[0];
+      });
+      return `${location.href.split('#')[0]}#brief=${encodeURIComponent(JSON.stringify(state))}`;
     };
-    const mailtoOf = (v, short) => `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(subjectOf(v))}&body=${encodeURIComponent(bodyOf(v, short))}`;
+    const restoreHandoff = () => {
+      const m = location.hash.match(/^#brief=(.+)$/);
+      if (!m) return false;
+      let state;
+      try { state = JSON.parse(decodeURIComponent(m[1])); } catch (e) { return false; }
+      if (!state || typeof state !== 'object') return false;
+      FIELDS.forEach((k) => {
+        if (!(k in state)) return;
+        const want = [].concat(state[k]).map(String);
+        $$(`[name="${k}"]`, form).forEach((el) => {
+          if (el.type === 'checkbox' || el.type === 'radio') el.checked = want.includes(el.value);
+          else el.value = want[0] || '';
+        });
+      });
+      try { history.replaceState(null, '', location.pathname + location.search + '#custom'); } catch (e) { /* ignore */ }
+      return true;
+    };
 
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     let qrTimer = 0;
@@ -275,7 +310,7 @@
         row('Budget', v.budget) + row('Needed by', v.due) + row('From', [v.name, v.brand].filter(Boolean).join(' · '));
       clearTimeout(qrTimer);
       qrTimer = setTimeout(() => {
-        const text = mailtoOf(v, true);
+        const text = handoffOf();
         if (text === lastQr || !window.KraftQR) return;
         lastQr = text;
         try {
@@ -296,7 +331,7 @@
       back.disabled = n === 0 || finished;
       next.hidden = finished;
       back.hidden = finished;
-      next.textContent = n === steps.length - 1 ? 'Send brief ✉' : 'Next →';
+      next.textContent = n === steps.length - 1 ? 'Send brief →' : 'Next →';
       err.textContent = '';
     }
 
@@ -310,34 +345,76 @@
       return '';
     }
 
+    function fail(msg) {
+      err.textContent = msg;
+      form.classList.remove('is-shake');
+      void form.offsetWidth;
+      form.classList.add('is-shake');
+    }
+
+    function setSending(on) {
+      sending = on;
+      form.classList.toggle('is-sending', on);
+      form.setAttribute('aria-busy', on ? 'true' : 'false');
+      next.disabled = on;
+      back.disabled = on;
+      if (on) { next.textContent = 'Sending…'; err.textContent = ''; }
+    }
+
+    async function send() {
+      const v = vals();
+      setSending(true);
+      try {
+        const ctl = 'AbortController' in window ? new AbortController() : null;
+        const timer = ctl && setTimeout(() => ctl.abort(), 20000);
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payloadOf(v)),
+          signal: ctl ? ctl.signal : undefined
+        });
+        if (timer) clearTimeout(timer);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false || data.success === 'false') throw new Error(data.message || `HTTP ${res.status}`);
+        setSending(false);
+        $('#briefSentNo').textContent = no;
+        $('#briefSentTo').textContent = v.email;
+        show(steps.length);
+      } catch (e) {
+        console.warn('Brief not sent:', e && e.message);
+        setSending(false);
+        show(steps.length - 1);
+        fail(navigator.onLine === false
+          ? 'You look offline. Reconnect and press Send again.'
+          : 'Couldn’t send just now. Press Send to try again.');
+      }
+    }
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      if (sending) return;
       const problem = validate(step);
-      if (problem) {
-        err.textContent = problem;
-        form.classList.remove('is-shake');
-        void form.offsetWidth;
-        form.classList.add('is-shake');
-        return;
-      }
+      if (problem) { fail(problem); return; }
       if (step < steps.length - 1) { show(step + 1); return; }
-      const mail = mailtoOf(vals(), false);
-      $('#briefMail').href = mail;
-      show(steps.length);
-      window.location.href = mail;
+      send();
     });
     back.addEventListener('click', () => show(Math.max(0, step - 1)));
     form.addEventListener('input', renderTicket);
     form.addEventListener('change', () => { renderTicket(); if (err.textContent && !validate(step)) err.textContent = ''; });
 
-    $('#briefCopy').addEventListener('click', () => {
-      const v = vals();
-      const text = `To: ${STUDIO_EMAIL}\nSubject: ${subjectOf(v)}\n\n${bodyOf(v, false)}`;
-      const ok = () => toast('Brief copied — paste it into an email to the team');
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, () => toast('Copy failed — select the text manually'));
-      else toast('Clipboard unavailable in this browser');
-    });
-    $('#briefAgain').addEventListener('click', () => { form.reset(); renderTicket(); show(0); });
+    $('#briefAgain').addEventListener('click', () => { form.reset(); newNo(); renderTicket(); show(0); });
+
+    if (restoreHandoff()) {
+      // Opened from the ticket QR: land on the brief, at the contact step if the
+      // project answers are already in.
+      renderTicket();
+      show(vals().use.length ? 2 : 0);
+      setTimeout(() => {
+        if (window.KraftMotion && window.KraftMotion.scrollTo) window.KraftMotion.scrollTo(form);
+        else form.scrollIntoView();
+      }, 400);
+      return;
+    }
 
     renderTicket();
     show(0);
